@@ -1,0 +1,316 @@
+% 南昌大学专业学位封面、独创性声明和版权授权书（2025 范例）
+%% (重) 定义写作规范依赖的环境和命令
+\bool_new:N \l__info_public_bool
+\bool_new:N \l__info_sll_star_bool
+\tl_new:N   \l__info_secretlevel_tl
+\keys_define:nn {ncu/info} {
+  CLC              .tl_set:N = \l__info_CLC_tl,
+  UDC              .tl_set:N = \l__info_UDC_tl,
+  secret-level     .code:n   = {
+    \bool_set_false:N \l__info_public_bool
+    \bool_set_false:N \l__info_sll_star_bool
+    \tl_set:Nn \l__info_secretlevel_tl {#1}
+  },
+  secret-level*    .code:n   = {
+    \tl_if_in:nnTF {#1} {保密}
+      {\bool_set_false:N \l__info_public_bool}
+      {\bool_set_true:N \l__info_public_bool}
+    \bool_set_true:N \l__info_sll_star_bool
+    \tl_set:Nn \l__info_secretlevel_tl {#1}
+  },
+  studentid        .tl_set:N = \l__info_studentid_tl,
+  degree           .tl_set:N = \l__info_degree_tl,
+  title            .tl_set:N = \l__info_cntitle_tl,
+  title*           .tl_set:N = \l__info_entitle_tl,
+  author           .tl_set:N = \l__info_author_tl,
+  department       .tl_set:N = \l__info_department_tl,
+  supervisor    .clist_set:N = \l__info_supervisor_clist,
+  degree-type      .tl_set:N = \l__info_degreetype_tl,
+  field            .tl_set:N = \l__info_field_tl,
+  defence-date     .tl_set:N = \l__info_defensedate_tl,
+  tdc-chairman     .tl_set:N = \l__info_tdcchairman_tl,
+  reviewer      .clist_set:N = \l__info_reviewer_clist,
+  completion-date  .tl_set:N = \l__info_completiondate_tl,
+  email            .tl_set:N = \l__info_email_tl,
+  decautremark     .tl_set:N = \l__info_decautremark_tl
+}
+\keys_set:nn {ncu/info} {
+  CLC              = {},
+  UDC              = {},
+  secret-level*    = {},
+  studentid        = \__ncu_warning:nnn {no-info} {studentid} {学号},
+  degree           = \__ncu_warning:nnn {no-info} {degree} {学位},
+  title            = {标题\__ncu_warning:nnn {no-info} {title} {中文标题}},
+  title*           = {Title\__ncu_warning:nnn {no-info} {title*} {英文标题}},
+  author           = {姓名\__ncu_warning:nnn {no-info} {author} {学生姓名}},
+  department       = \__ncu_warning:nnn {no-info} {department} {院、系},
+  supervisor       = {},
+  degree-type      = \__ncu_warning:nnn {no-info} {degree-type} {专业学位种类},
+  field            = \__ncu_warning:nnn {no-info} {field} {专业领域名称},
+  defence-date     = \__ncu_warning:nnn {no-info} {defense-date} {答辩日期},
+  tdc-chairman     = {},
+  reviewer         = {},
+  completion-date  = 年\hspace{1.5em}月\hspace{1.5em}日,
+  email            = {},
+  decautremark     = {}
+}
+%%
+% 专业学位封面。各行间距可压缩，为双行中文题目与多行英文题目留出空间。
+\cs_new_protected:Npn \__ncu_cover_line:nn #1#2 {
+  \noindent #1：#2\par
+}
+\cs_new_protected:Npn \__ncu_review_line:nn #1#2 {
+  \rightline{#1\__fixed_uline:nn {7\ccwd}{#2}}
+}
+\RenewDocumentCommand \maketitle {} {
+  \tl_if_eq:NnT \l__info_degree_tl {硕士} {
+    \int_compare:nNnF {\clist_count:N \l__info_supervisor_clist} = {2} {
+      \ClassWarningNoLine{ncuthesis}{Provide~two~supervisors:~internal,~external}
+    }
+  }
+  \begin{titlepage}
+    \setlength{\parindent}{0pt}
+    % 分类号上沿距纸张顶边约 30 mm，正文上边距 38 mm。
+    \vspace*{\dimexpr-8mm-\topskip\relax}\nointerlineskip
+    \group_begin:
+      \heiti
+      分类号：\l__info_CLC_tl\hfill
+      \makebox[.38\linewidth][l]{
+        密级：\bool_if:NTF \l__info_sll_star_bool
+          {\l__info_secretlevel_tl}
+          {保密{\fontspec{XITS-Regular.otf}\char"2605}\l__info_secretlevel_tl 年}
+      }\par
+      \makebox[3em][s]{U\hfill D\hfill C}：\l__info_UDC_tl\hfill
+      \makebox[.38\linewidth][l]{学号：\l__info_studentid_tl}\par
+    \group_end:
+    \vspace{36bp minus 12bp}
+    \group_begin:
+      \centering
+      {\heiti\Large\ziju{.4}南昌大学专业学位\l__info_degree_tl 研究生\par}
+      \vspace{8bp minus 4bp}
+      {\heiti\huge\ziju{.4}学位论文\par}
+      \vspace{32bp minus 12bp}
+      {\heiti\LARGE\l__info_cntitle_tl\par}
+      \vspace{6bp minus 4bp}
+      {\bfseries\large\l__info_entitle_tl\par}
+      \vspace{24bp minus 12bp}
+      {\large\l__info_author_tl\par}
+    \group_end:
+    \vspace{26bp minus 12bp}
+    \group_begin:
+      \fontsize{12bp}{22bp}\selectfont
+      \__ncu_cover_line:nn{培养单位（院、系）}{\l__info_department_tl}
+      \__ncu_cover_line:nn{指导教师姓名、职称}{\clist_item:Nn \l__info_supervisor_clist {1}}
+      \__ncu_cover_line:nn{指导教师姓名、职称}{\clist_item:Nn \l__info_supervisor_clist {2}}
+      \__ncu_cover_line:nn{专业学位种类}{\l__info_degreetype_tl}
+      \__ncu_cover_line:nn{专业领域名称}{\l__info_field_tl}
+      \__ncu_cover_line:nn{论文答辩日期}{\l__info_defensedate_tl}
+    \group_end:
+    \vspace{28bp minus 14bp}
+    \__ncu_review_line:nn{答辩委员会主席：}{\l__info_tdcchairman_tl}
+    \vspace{6bp}
+    \__ncu_review_line:nn{评阅人：}{\clist_item:Nn \l__info_reviewer_clist {1}}
+    \vspace{6bp}
+    \__ncu_review_line:nn{}{\clist_item:Nn \l__info_reviewer_clist {2}}
+    \vfill
+    \centering\l__info_completiondate_tl\par
+  \end{titlepage}
+}
+%%
+% 纸本书脊，上下各约 5 cm。题目含数学命令时请用可选参数传入纯文本。
+\box_new:N \l__ncu_spine_box
+\cs_new_protected:Npn \__ncu_vertical_text:n #1 {
+  \tl_map_inline:nn {#1} {
+    \hbox_to_wd:nn {2em}{\hfil ##1\hfil}
+    \vskip 1bp plus 1fil
+  }
+}
+\NewDocumentCommand \makespine {o} {
+  \clearpage
+  \thispagestyle{empty}
+  \group_begin:
+    \heiti\bfseries\large
+    \vbox_set:Nn \l__ncu_spine_box {
+      \offinterlineskip
+      \IfValueTF{#1}
+        {\__ncu_vertical_text:n {#1}}
+        {\exp_args:NV \__ncu_vertical_text:n \l__info_cntitle_tl}
+      \vskip 1em
+      \exp_args:NV \__ncu_vertical_text:n \l__info_author_tl
+      \vskip 1em
+      \__ncu_vertical_text:n {南昌大学}
+    }
+    \vspace*{\dimexpr12mm-\topskip\relax}\nointerlineskip
+    \hbox_to_wd:nn {\linewidth} {
+      \hfil
+      \dim_compare:nNnTF {\box_ht:N \l__ncu_spine_box} > {197mm}
+        {\resizebox*{!}{197mm}{\box_use:N \l__ncu_spine_box}}
+        {\vbox_to_ht:nn {197mm}{\vbox_unpack_drop:N \l__ncu_spine_box}}
+      \hfil
+    }
+  \group_end:
+  \clearpage
+}
+%%
+%% 声明和授权书
+\bool_new:N \g__ncu_filltable_bool
+\keys_define:nn {ncu/style} {
+  filldecauttable .choice:,
+  filldecauttable/true .code:n  = {\bool_gset_true:N  \g__ncu_filltable_bool},
+  filldecauttable/false .code:n = {\bool_gset_false:N \g__ncu_filltable_bool},
+  filldecauttable .default:n = true,
+  filldecauttable .initial:n = true,
+  filldecauttable/unknown .code:n = {
+    \bool_gset_true:N \g__ncu_filltable_bool
+    \__ncu_warning:nn {unknown-option-value} {filldecauttable=true}
+  }
+}
+\NewDocumentCommand \makedecaut {} {
+  \tl_new:N  \l__dec_tl
+  \tl_new:N  \l__aut_tl
+  \tl_set:Nn \l__dec_tl {
+    本人声明所呈交的学位论文是本人在导师指导下进行的研究工作及取得的研究成果。
+    据我所知，除了文中特别加以标注和致谢的地方外，论文中不包含其他人已经发表或
+    撰写过的研究成果，也不包含为获得\__cn_uline:n{南昌大学}或其他教育机构的学
+    位或证书而使用过的材料。与我一同工作的同志对本研究所做的任何贡献均已在论文
+    中作了明确的说明并表示谢意。
+  }
+  \tl_set:Nn \l__aut_tl {
+    本学位论文作者完全了解南昌大学有关保留、使用学位论文的规定，同意学校有权保
+    留并向国家有关部门或机构送交论文的复印件和电子版，允许论文被查阅和借阅。本
+    人授权南昌大学可以将学位论文的全部或部分内容编入有关数据库进行检索，可以采
+    用影印、缩印或扫描等复制手段保存、汇编本学位论文。同时授权北京万方数据股份
+    有限公司和中国学术期刊（光盘版）电子杂志社将本学位论文收录到《中国学位论文
+    全文数据库》和《中国优秀博硕士学位论文全文数据库》中全文发表，并通过网络向
+    社会公众提供信息服务，同意按“章程”规定享受相关权益。
+  }
+  \tl_new:N  \l__asi_tl
+  \tl_new:N  \l__ssi_tl
+  \tl_new:N  \l__sdt_tl
+  \tl_new:N  \l__square_tl
+  \tl_new:N  \l__square_star_tl
+  \tl_set:Nn \l__square_tl {
+    \hbox:n {
+      \vrule height1.53ex width0.4bp
+      \skip_horizontal:n {-0.4bp}
+      \vbox:n {
+        \hrule height0.4bp width1.53ex
+        \skip_vertical:n {1.53ex-0.8bp}
+        \hrule height0.4bp width1.53ex
+      }
+      \skip_horizontal:n {-0.4bp}
+      \vrule height1.53ex width0.4bp
+    }
+  }
+  \tl_set:Nn \l__square_star_tl {
+    \group_begin:
+      \fontspec {XITS-Regular.otf}
+      \rlap{\char"2713}\l__square_tl
+    \group_end:
+  }
+  \tl_set:Nn \l__asi_tl {学位论文作者签名（手写）：}
+  \tl_set:Nn \l__ssi_tl {导师签名（手写）：}
+  \tl_set:Nn \l__sdt_tl {
+    签字日期：\hbox:n{}\hspace{2em}年\hspace{1.5em}月\hspace{1.5em}日
+  }
+  \tl_set:Nn \l__table_tl {
+    \begin{tabularx}{\textwidth}{|c|X|c|X|c|l|}
+      \hline
+      论文题目 & \multicolumn{5}{l|}{} \\
+      \hline
+      姓名 & & 学号 & & 论文级别 &
+      博士\l__square_tl\hspace{0.8em}硕士\l__square_tl\hspace{0.4em}\hbox{}\\
+      \hline
+      院/系/所 & \multicolumn{2}{l|}{} &
+      \centering{专业} & \multicolumn{2}{l|}{} \\
+      \hline
+      E\c_underscore_str{mail} & \multicolumn{5}{l|}{} \\
+      \hline
+      \multicolumn{6}{|l|}{备注：} \\
+      \hline
+    \end{tabularx}
+  }
+  \tl_set:Nn \l__filled_table_tl {
+    \begin{tabularx}{\textwidth}{|c|X|c|c|c|l|}
+      \hline
+      论文题目 & \multicolumn{5}{m{25\ccwd}!{\hfill}|}{
+        \raggedright\let\\\space
+        \l__info_cntitle_tl
+      } \\
+      \hline
+      姓名 & \centering\l__info_author_tl & 学号 & \l__info_studentid_tl &
+      论文级别 & \tl_if_eq:NnTF \l__info_degree_tl {硕士} {
+        博士\l__square_tl\hspace{0.8em}硕士\l__square_star_tl
+      } {
+        博士\l__square_star_tl\hspace{0.8em}硕士\l__square_tl
+      } \\
+      \hline
+      院/系/所 & \multicolumn{2}{!{\hfill}m{9\ccwd}!{\hfill}|}{
+        \centering\baselineskip0.7\baselineskip
+        \l__info_department_tl
+      } & 专业 & \multicolumn{2}{!{\hfill}m{10\ccwd}!{\hfill}|}{
+        \centering\baselineskip0.7\baselineskip
+        \l__info_field_tl
+      } \\
+      \hline
+      E\c_underscore_str{mail} &
+      \multicolumn{5}{l|}{\l__info_email_tl} \\
+      \hline
+      \multicolumn{6}{|p{30\ccwd}|}{
+        \baselineskip0.7\baselineskip
+        备注：\l__info_decautremark_tl
+      } \\
+      \hline
+    \end{tabularx}
+  }
+  \skip_new:N  \l__mbl_skip
+  \skip_set:Nn \l__mbl_skip {.45\columnwidth}
+  \group_begin:
+  \dim_set:Nn  \arrayrulewidth {.5bp}
+%%
+  \clearpage
+  \hrule height 0bp\nobreak
+  \thispagestyle{empty}
+  \begin{center}
+    \fangsong\bfseries\LARGE{一、学位论文独创性声明}
+  \end{center}
+  \par
+  \l__dec_tl\\[10bp]
+  \makebox [\l__mbl_skip] [l] {\l__asi_tl}
+  \hfill
+  \makebox [\l__mbl_skip] [l] {\l__sdt_tl}
+  \skip_vertical:n {18bp minus12bp}
+  \begin{center}
+    \fangsong\bfseries\LARGE{二、学位论文版权使用授权书}
+  \end{center}
+  \par
+  \l__aut_tl\\[12bp]
+  \makebox [\l__mbl_skip] [l] {\l__asi_tl}
+  \hfill
+  \makebox [\l__mbl_skip] [l] {\l__ssi_tl}\\[12bp]
+  \makebox [\l__mbl_skip] [l] {\l__sdt_tl}
+  \hfill
+  \makebox [\l__mbl_skip] [l] {\l__sdt_tl}
+  \skip_vertical:n {18bp minus4bp}
+  \group_begin:
+    \parindent0bp
+    \small\setlength{\tabcolsep}{4bp}
+    \renewcommand{\arraystretch}{1.2}
+    \nointerlineskip
+    \bool_if:NTF \g__ncu_filltable_bool {\l__filled_table_tl} {\l__table_tl}
+    \nopagebreak
+    \skip_vertical:n {8bp minus2bp}
+    \makebox [\textwidth] [l] {
+      \bool_if:NTF \l__info_public_bool
+        {\l__square_star_tl{公开}\hfill\l__square_tl{保密}}
+        {\l__square_tl{公开}\hfill\l__square_star_tl{保密}}
+      （向校学位办申请获批准为“保密”，
+      \__fixed_uline:nn{2.5\ccwd}{}年
+      \__fixed_uline:nn{1.4\ccwd}{}月后公开）
+    }
+  \group_end:
+  \clearpage
+  \group_end:
+  \pagenumbering{Roman}
+}
+%%

@@ -1,0 +1,44 @@
+\chapter{分块均值计算与验证}
+\section{按像素数加权}
+将图像划分为互不重叠的 $K$ 块。各块覆盖全部像素时，将每块的灰度和相加再除以像素总数，可得整幅图像的均值
+\begin{equation}\label{eq:mean}
+  \mu = \frac{\sum_{i=1}^{K} n_i \mu_i}{\sum_{i=1}^{K} n_i}.
+\end{equation}
+\par\indent 式中：
+
+\noindent\hspace*{2em}\begin{tabularx}{\dimexpr\linewidth-2em\relax}{@{}l@{\,---\,}X@{}}
+  $n_i$ & 第 $i$ 块的像素数。\\
+  $\mu_i$ & 第 $i$ 块的灰度均值。
+\end{tabularx}
+
+\section{数值验证}
+图~\ref{fig:tiles} 给出了两行五列的灰度图像。左侧三列组成第一块，右侧两列组成第二块。表~\ref{tab:tiles} 列出每一块的灰度和与均值。
+\begin{figure}[htbp]
+  \centering
+  % 可整体换成 \includegraphics[width=.8\linewidth]{你的图片文件}
+  \setlength{\tabcolsep}{0pt}
+  \renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{|*{3}{wc{28bp}}|*{2}{wc{28bp}}|}
+    \hline
+    10 & 20 & 30 & 70 & 90 \\
+    30 & 20 & 10 & 90 & 70 \\
+    \hline
+  \end{tabular}
+  \caption{示例图像的像素灰度值与分块边界}\label{fig:tiles}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{各分块的像素数与灰度统计量}\label{tab:tiles}
+  \begin{tabularx}{\linewidth}{@{}X*{3}{>{\centering\arraybackslash}X}@{}}
+    \toprule
+    分块 & 像素数 & 灰度和 & 灰度均值 \\
+    \midrule
+    第一块 & 6 & 120 & 20 \\
+    第二块 & 4 & 320 & 80 \\
+    \bottomrule
+  \end{tabularx}
+  \tablesource{作者，示例图像逐像素计算结果，2026 年。}
+\end{table}
+
+直接计算得到的均值为 $440/10=44$。将表中数据代入式~\eqref{eq:mean} 也得到44，而等权平均得到50，高出6个灰度级。

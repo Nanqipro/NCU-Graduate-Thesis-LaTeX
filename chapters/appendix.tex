@@ -1,0 +1,7 @@
+\chapter{两块等权平均的误差推导}\label{app:bias}
+设两块的像素数均为正。用两块均值的算术平均减去按像素数加权的均值，通分整理可得
+\begin{equation}\label{eq:bias}
+  \frac{\mu_1+\mu_2}{2}-\frac{n_1\mu_1+n_2\mu_2}{n_1+n_2}
+  =\frac{(n_1-n_2)(\mu_2-\mu_1)}{2(n_1+n_2)}.
+\end{equation}
+由式~\eqref{eq:bias} 可知，两块像素数相同或灰度均值相同时，误差为零。将表~\ref{tab:tiles} 中的数值代入右端，得到 $(6-4)(80-20)/20=6$。

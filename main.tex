@@ -1,0 +1,31 @@
+% !TeX program = xelatex
+% 南昌大学专业学位硕士论文，2025 写作规范。封面信息见 info.tex。
+% 如果学院要求公式居中，在选项列表中加入 centered-equations。
+\documentclass[professional,ncu,newenv]{ncuthesis}
+\input{info}
+\begin{document}
+\maketitle
+% \makespine  % 纸本书脊，提交电子版时保持注释
+\makedecaut
+\frontmatter
+\input{chapters/abstract}
+\tableofcontents
+% 需要符号表时取消下一行注释。
+% \input{chapters/symbols}
+
+\mainmatter
+\input{chapters/introduction}
+\input{chapters/method}
+\input{chapters/conclusion}
+
+\backmatter
+\input{chapters/thanks}
+\bibliography{references}
+
+% 无附录时将以下两行一起注释。多个附录各用一个 \chapter。
+\appendix
+\input{chapters/appendix}
+
+\backmatter
+\input{chapters/results}
+\end{document}

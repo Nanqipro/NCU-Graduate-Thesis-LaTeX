@@ -1,0 +1,29 @@
+% 示例题目和专业信息均可替换。学位种类、领域须与研究生系统一致。
+\ncusetup{
+  info = {
+    CLC             = {},                 % 中图分类号
+    UDC             = {},                 % 可选
+    secret-level*   = {},                 % 公开留空。涉密时整行改用 secret-level = {2}, 表示保密两年
+    studentid       = {学号待填},
+    degree          = {硕士},
+    title           = {灰度图像分块均值的计算与验证},
+    title*          = {Computing and Verifying the Mean Intensity of a Grayscale Image from Its Tiles},
+    author          = {作者姓名},
+    department      = {数学与计算机学院},
+    % 依次填写校内导师、行业或企业导师。英文逗号分隔，姓名后附职称。
+    supervisor      = {校内导师姓名\quad 职称, 校外导师姓名\quad 职称},
+    degree-type     = {电子信息},
+    field           = {计算机技术},
+    defence-date    = {年\quad 月\quad 日},
+    tdc-chairman    = {},
+    reviewer        = {},                 % 如有两位评阅人，用英文逗号分隔
+    completion-date = {年\quad 月\quad 日},
+    email           = {},                 % 下划线写作 \_
+    decautremark    = {}
+  },
+  style = {
+    font = auto,                          % 优先 Times New Roman，缺失时回退 XITS
+    % cjk-font = windows,                 % 安装宋体、黑体、楷体、仿宋后可启用
+    filldecauttable = true                % false 留空声明页信息表，供手填
+  }
+}

@@ -1,0 +1,10 @@
+% 硕士中文摘要建议 500 字以内，英文摘要内容与中文对应。关键词 3 至 5 个。
+\begin{abstract}
+分块处理大幅灰度图像时，边缘块往往小于内部块。若直接对各块的灰度均值取算术平均，边缘像素在结果中的权重就会偏大。本文以一幅含十个像素的构造图像为例，比较逐像素求和、分块等权平均和按像素数加权平均三种方法。两块分别含六个和四个像素，灰度均值分别为20和80。等权平均得到50，按像素数加权得到44，与逐像素计算的结果一致。推导表明，只要各块互不重叠且覆盖全部像素，保留每块的灰度和与像素数即可恢复整幅图像的均值。
+\keywords{灰度图像, 分块处理, 加权平均}
+\end{abstract}
+
+\begin{abstract*}
+Tiles at the edges of a large grayscale image often contain fewer pixels than interior tiles. Averaging the tile means with equal weights therefore gives edge pixels disproportionate influence. We compare direct summation, equal weighting and pixel-count weighting on a synthetic ten-pixel image. Two tiles contain six and four pixels with mean intensities of 20 and 80, respectively. Equal weighting gives 50, whereas pixel-count weighting gives 44, matching the direct calculation. For non-overlapping tiles that cover the entire image, retaining the intensity sum and pixel count of each tile suffices to recover the global mean.
+\keywords{grayscale image, image tiling, weighted mean}
+\end{abstract*}
